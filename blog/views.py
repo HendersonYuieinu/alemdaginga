@@ -15,9 +15,12 @@ def home_blog(request):
 
 @cache_page(60 * 10)
 def eventos_index(request):
-    eventos = Evento.objects.all().order_by('-data_inicio')
+    eventos = Evento.objects.exclude(status__iexact="Encerrado").order_by('-data_inicio')
+    
+    eventos_encerrados = Evento.objects.filter(status__iexact="Encerrado").order_by("data_inicio")
     contexto = {
-        'eventos' : eventos
+        'eventos' : eventos,
+        'eventos_encerrados': eventos_encerrados
     }
     return render(request, 'blog/eventos-index.html', contexto)
 

@@ -10,8 +10,6 @@
   <meta property="og:image" content="{% static 'img/logos/logo-ginga.png' %}">
   <meta property="og:site_name" content="Blog Além da Ginga">
 
-  
-
   <title>Eventos - Além da Ginga</title>
   <link rel="shortcut icon" href={% static "img/logos/logo-ginga.png" %} type="image/x-icon">
   <link rel="stylesheet" href={% static "css/eventos.css" %}>
@@ -33,52 +31,81 @@
   </header>
 
   <main>
-    <!-- Título de Eventos -->
-    <section id="eventos-intro">
-      <h1>Nossos Eventos</h1>
-    </section>
 
-    <!-- Lista de Eventos -->
-    <section id="eventos-lista">
+    <!-- BLOCO 1: Próximos Eventos (Dinâmico do Django) -->
+    <section id="proximos-eventos" class="eventos-secao">
+      <h1 class="secao-titulo">Próximos Eventos</h1>
       <div class="eventos-container">
-        
-      {% for evento in eventos %}
-        <div class="evento-card">
-          {% if evento.capa %}
-          <img src={{ evento.capa_otimizada }} alt="Imagem">
-          {% endif %}
+        {% for evento in eventos %}
+          <div class="evento-card">
+            {% if evento.capa %}
+              <img src={{ evento.capa_otimizada }} alt="Imagem de {{ evento.titulo }}">
+            {% endif %}
 
-          <div class="evento-info">
-            <h3>{{evento.titulo}}</h3>
-            {{ evento.resumo |markdown }}
-            <div class="evento-acoes">
-              <a href="{% url 'blog:evento_detalhe' evento.slug %}">Saiba mais</a>
+            <div class="evento-info">
+              <h3>{{ evento.titulo }}</h3>
+              {{ evento.resumo|markdown }}
+              <div class="evento-acoes">
+                <a href="{% url 'blog:evento_detalhe' evento.slug %}">Saiba mais</a>
+              </div>
             </div>
           </div>
-        </div>
-      {% empty %}
-        <p class="no-events">Nenhum evento cadastrado no momento</p>
-      {% endfor %}
+        {% empty %}
+          <p class="no-events">Nenhum próximo evento programado no momento.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- BLOCO 2: Eventos Realizados -->
+    <section id="eventos-realizados" class="eventos-secao">
+      <h1 class="secao-titulo">Eventos Realizados</h1>
+      <div class="eventos-container">
+        
+        {% for evento in eventos_encerrados %}
+          <div class="evento-card evento-realizado">
+            <div class="card-imagem-wrapper">
+              <span class="badge-realizado">{{ evento.status }}</span>
+              {% if evento.capa %}
+                <img src="{{ evento.capa_otimizada }}" alt="Imagem de {{ evento.titulo }}">
+              {% endif %}
+            </div>
+
+            <div class="evento-info">
+              <h3>{{ evento.titulo }}</h3>
+              {{ evento.resumo|markdown }}
+              <div class="evento-acoes">
+                <a href="{% url 'blog:evento_detalhe' evento.slug %}">Saiba mais</a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+
         <!-- Card de evento 1 -->
-        <div class="evento-card">
-          <img src={% static "img/flyers/Copaquilombo.jpeg" %} alt="Imagem da Copa Quilombo">
+        <div class="evento-card evento-realizado">
+          <div class="card-imagem-wrapper">
+            <span class="badge-realizado">Encerrado</span>
+            <img src={% static "img/flyers/Copaquilombo.jpeg" %} alt="Imagem da Copa Quilombo">
+          </div>
           <div class="evento-info">
             <h3>Copa Quilombo</h3>
             <p>📅 29 de novembro | 📍 Castanhal - PA<br><br>
-            A Copa Quilombo chega para celebrar a força, a história e a resistência da nossa capoeira amazônica! Um evento aberto a TODOS os grupos, com categorias de base e adulto, muitos prêmios e, acima de tudo, a valorização de quem faz a nossa arte pulsar.</p>
+            A Copa Quilombo celebrou a força, a história e a resistência da nossa capoeira amazônica! Um evento aberto a TODOS os grupos, com categorias de base e adulto, premiações e a valorização de quem faz a nossa arte pulsar.</p>
             <div class="evento-acoes">
               <a href="https://www.instagram.com/p/Dc4syGhFh2-/?igsi=OXUxN3NuNmkyNG1s" target="_blank">Saiba mais</a>
-              <a href="https://docs.google.com/forms/d/1gUNEoCvn21JT8FTIdyfeB-2ILQYALZ2hnYDLTrHfJCM/edit" target="_blank">Formulário de Inscrição</a>
             </div>
           </div>
         </div>
 
         <!-- Card de evento 2 -->
-        <div class="evento-card">
-          <img src={% static "img/flyers/Encontro dos mestres.jpeg" %} alt="Imagem do Encontro dos Mestres">
+        <div class="evento-card evento-realizado">
+          <div class="card-imagem-wrapper">
+            <span class="badge-realizado">Encerrado</span>
+            <img src={% static "img/flyers/Encontro dos mestres.jpeg" %} alt="Imagem do Encontro dos Mestres">
+          </div>
           <div class="evento-info">
             <h3>Encontro dos Mestres</h3>
-            <p>Ancestralidade, tradição e união através da capoeira. 22 de Agosto as 15h - Quinta do Bosque.</p>
+            <p>📅 22 de agosto às 15h | 📍 Quinta do Bosque<br><br>
+            Um encontro marcado pela ancestralidade, tradição e união através da capoeira.</p>
             <div class="evento-acoes">
               <a href="https://www.instagram.com/p/DbwR_xqke-B/?igsi=MzRoYmtuYm00Z3Bu" target="_blank">Saiba mais</a>
             </div>
@@ -86,11 +113,15 @@
         </div>
 
         <!-- Card de evento 3 -->
-        <div class="evento-card">
-          <img src={% static "img/flyers/junhão.jpeg" %} alt="Imagem da Oficina com Mestre Junhão">
+        <div class="evento-card evento-realizado">
+          <div class="card-imagem-wrapper">
+            <span class="badge-realizado">Encerrado</span>
+            <img src={% static "img/flyers/junhão.jpeg" %} alt="Imagem da Oficina com Mestre Junhão">
+          </div>
           <div class="evento-info">
-            <h3>Oficina com mestre Junhão</h3>
-            <p>No dia 11 de abril, às 15h, a energia da capoeira vai tomar conta da Universidade Federal do Pará (UFPA), no Setor de Esportes do Campus de Castanhal PA.</p>
+            <h3>Oficina com Mestre Junhão</h3>
+            <p>📅 11 de abril às 15h | 📍 UFPA - Campus Castanhal<br><br>
+            A energia da capoeira tomou conta do Setor de Esportes da Universidade Federal do Pará (UFPA) em uma tarde de muito aprendizado e troca.</p>
             <div class="evento-acoes">
               <a href="https://www.instagram.com/p/DV_m0OOEWii/?igsi=MWd1aXJlZjR3YWtzaw%3D%3D" target="_blank">Saiba mais</a>
             </div>
@@ -146,6 +177,5 @@
 
     </section>
   </footer>
-
 </body>
 </html>
