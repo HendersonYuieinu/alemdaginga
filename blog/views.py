@@ -7,7 +7,7 @@ from django.views.decorators.cache import cache_page
 # Create your views here.
 @cache_page(60 * 10)
 def home_blog(request):
-    postagens = Postagem.objects.all().order_by('-data_criacao')
+    postagens = Postagem.objects.filter(publicado=True).order_by('-data_criacao')
     contexto = {
         'postagens' : postagens
     }
@@ -15,9 +15,16 @@ def home_blog(request):
 
 @cache_page(60 * 10)
 def eventos_index(request):
-    eventos = Evento.objects.exclude(status__iexact="Encerrado").order_by('-data_inicio')
+    eventos = (
+        Evento.objects.filter(publicado=True)
+        .exclude(status__iexact="Encerrado")
+        .order_by('-data_inicio')
+    )
+    eventos_encerrados = Evento.objects.filter(
+        publicado=True,
+        status__iexact="Encerrado"
+    ).order_by("data_inicio")
     
-    eventos_encerrados = Evento.objects.filter(status__iexact="Encerrado").order_by("data_inicio")
     contexto = {
         'eventos' : eventos,
         'eventos_encerrados': eventos_encerrados

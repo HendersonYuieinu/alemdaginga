@@ -11,6 +11,7 @@ class Postagem(models.Model):
     resumo = models.TextField(max_length=300, blank=True, null=True)
     data_criacao = models.DateTimeField(auto_now_add=True)
     capa = models.ImageField(upload_to='posts/capa/', blank=True, null=True)
+    publicado = models.BooleanField(default=False, verbose_name="Publicado?")
     
     def save(self, *args, **kwargs):
         if not self.slug:
@@ -54,6 +55,7 @@ class Evento(models.Model):
     valor = models.CharField(max_length=50, default='Gratuito')
     status = models.CharField(max_length=20, default='Confirmado')
     link_inscricao = models.URLField(blank=True)
+    publicado = models.BooleanField(default=False, verbose_name="Publicado?")
     
     def save(self, *args, **kwargs):
         if not self.slug:
