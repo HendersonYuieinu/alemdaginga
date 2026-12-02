@@ -17,9 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from . import views
+from blog.views import upload_image_markdown
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("mdeditor/uploads/", upload_image_markdown, name="mdeditor_upload"),
     # path('', views.index),
-    path('', include('blog.urls'))
+    path('', include('blog.urls')),
 ]

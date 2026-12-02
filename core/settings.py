@@ -163,3 +163,5 @@ MDEDITOR_CONFIGS = {
         "html_decode": True,
     }
 }
+
+X_FRAME_OPTIONS = "SAMEORIGIN"

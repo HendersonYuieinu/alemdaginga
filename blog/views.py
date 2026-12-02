@@ -2,6 +2,10 @@ from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from .models import Postagem, Evento
 from django.views.decorators.cache import cache_page
+from django.contrib.admin.views.decorators import staff_member_required
+from django.core.files.storage import default_storage
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 
 
 # Create your views here.
@@ -62,3 +66,23 @@ def graduacao(request):
 
 def health(request):
     return HttpResponse("Hello world")
+
+@csrf_exempt
+@staff_member_required
+def upload_image_markdown(request):
+    if request.method != "POST":
+        return JsonResponse({"sucess": 0,
+                             "message": "metodo não permitido"})
+        
+    arquivo = request.FILES.get("editormd-image-file")
+    if not arquivo:
+        return JsonResponse({"success": 0, "message": "Nenhuma imagem enviada."})
+    
+    caminho = default_storage.save(f"mdeditor/{arquivo.name}", arquivo)
+    url = default_storage.url(caminho)
+    
+    return JsonResponse({
+        "success": 1,
+        "message": "Upload realizado com sucesso!",
+        "url": url,
+    })
