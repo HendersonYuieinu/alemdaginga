@@ -23,8 +23,18 @@ class EventoAdminForm(forms.ModelForm):
 class PostagemAdmin(admin.ModelAdmin):
     form = PostagemAdminForm
     
+    class Media:
+        css = {
+            "all": ("css/mdeditor_preview.css",)
+        }
+    
 class EventoAdmin(admin.ModelAdmin):
     form = EventoAdminForm
+    
+    class Media:
+        css = {
+            "all": ("css/mdeditor_preview.css",)
+        }
     
 admin.site.register(Postagem, PostagemAdmin)
 admin.site.register(Evento, EventoAdmin)

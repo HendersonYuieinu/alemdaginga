@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap');
+
+/* Fundo e fonte base da área de visualização */
+.editormd-preview,
+.editormd-preview-container {
+  background-color: #FAFAFA !important;
+  font-family: 'Inter', sans-serif !important;
+  color: #1e293b !important;
+  font-size: 1.125rem !important;
+  line-height: 1.7 !important;
+  padding: 24px 32px !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+.editormd-preview-container ::selection {
+  background-color: #dcfce7;
+  color: #14532d;
+}
+
+/* Títulos (remove a linha inferior padrão do editor e aplica suas fontes) */
+.editormd-preview-container h1 {
+  font-size: 2em !important;
+  line-height: 1.1 !important;
+  color: #0f172a !important;
+  margin-bottom: 24px !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.editormd-preview-container h2 {
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin-bottom: 24px !important;
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.editormd-preview-container h3 {
+  font-size: 1.2rem !important;
+  color: #0f172a !important;
+  margin-bottom: 16px !important;
+}
+
+/* Parágrafos e destaques */
+.editormd-preview-container p {
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1.125rem !important;
+  line-height: 1.7 !important;
+  color: #1e293b !important;
+  margin-bottom: 20px !important;
+  text-align: justify !important;
+}
+
+.editormd-preview-container strong {
+  color: #0f172a !important;
+}
+
+/* Listas e marcadores verdes */
+.editormd-preview-container ul,
+.editormd-preview-container ol {
+  padding-left: 16px !important;
+  margin-bottom: 20px !important;
+}
+
+.editormd-preview-container ul li,
+.editormd-preview-container ol li {
+  margin-bottom: 8px !important;
+  color: #334155 !important;
+  font-size: 1.125rem !important;
+  line-height: 1.7 !important;
+}
+
+.editormd-preview-container ul li::marker,
+.editormd-preview-container ol li::marker {
+  color: #16a34a !important;
+}
+
+.editormd-preview-container ul li p {
+  text-align: left !important;
+}
+
+/* Imagens centralizadas e com borda arredondada */
+.editormd-preview-container img {
+  max-width: 100% !important;
+  display: block !important;
+  margin: 40px auto !important;
+  border-radius: 10px !important;
+}
