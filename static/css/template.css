@@ -243,6 +243,9 @@ header h1 {
   text-decoration: underline;
 }
 
+.conteudo iframe {
+  width: 100%;
+}
 /* Estilo do item atual (nome do post) */
 .breadcrumb li[aria-current="page"] {
   color: #64748b;
